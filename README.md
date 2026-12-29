@@ -1,4 +1,5 @@
 # angry-reviewr-cli
+
 ## Go CLI
 
 The `angrev` command is a Go port of the Python rules in `python/source/rules.py`.
@@ -17,11 +18,3 @@ Flags:
 - `-file path` reads the text from a file instead of the command line.
 - `-english american|british` selects the spelling standard (default `american`).
 - `-json` prints the results as a JSON array.
-
-The rule tables in `internal/review/rules_data.go` are generated from the Python
-source. After editing `python/source/rules.py`, refresh them with:
-
-```sh
-python3 tools/gen_rules.py
-go test ./...
-```
