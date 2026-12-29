@@ -32,6 +32,17 @@ Flags:
   The default is `american`.
 - `--json` prints the results as a JSON array.
 
+## Agent skill
+
+The repository contains an agent skill.
+To install it,
+copy the folder your global skills directory:
+
+```sh
+mkdir -p ~/.agents/skills
+cp -r .agents/skills/angrev ~/.agents/skills/
+```
+
 ## Development
 
 ```sh
