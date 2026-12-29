@@ -1,5 +1,5 @@
 // Package review implements the Angry Reviewer style checks.
-// The rules are ported from python/source/processing.py and rules.py.
+// The rules are in rules_data.go and the checks are in this file.
 package review
 
 import (
@@ -51,7 +51,7 @@ func Review(lines []string, english string) []string {
 	}
 
 	if len(results) == 0 {
-		return []string{"Looks like this text is perfect!"}
+		return nil
 	}
 	return results
 }
@@ -233,7 +233,7 @@ func checkInConclusions(line string, index int, lines []string) []string {
 	return nil
 }
 
-// lineAt mimics Python negative indexing on the text slice.
+// lineAt returns the line at index. Negative indexes count from the end.
 func lineAt(lines []string, index int) string {
 	if len(lines) == 0 {
 		return ""

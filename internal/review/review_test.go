@@ -7,8 +7,8 @@ import (
 
 func TestPerfectText(t *testing.T) {
 	results := Review([]string{"We measured the sample at 300 K."}, "american")
-	if len(results) != 1 || results[0] != "Looks like this text is perfect!" {
-		t.Fatalf("unexpected results: %v", results)
+	if len(results) != 0 {
+		t.Fatalf("expected no results, got: %v", results)
 	}
 }
 

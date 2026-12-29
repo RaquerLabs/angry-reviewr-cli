@@ -12,15 +12,20 @@ import (
 
 func main() {
 	english := flag.String("english", "american", "spelling standard: american or british")
-	file := flag.String("file", "", "read the text from a file instead of arguments")
 	asJSON := flag.Bool("json", false, "print the results as a JSON array")
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "Usage: angrev [flags] \"text to review\"")
+		fmt.Fprintln(os.Stderr, "Usage: angrev [flags] <text or file>")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
 
-	text, err := readText(*file, flag.Args())
+	if flag.NArg() == 0 {
+		fmt.Fprintln(os.Stderr, "no input given; pass text or a file path")
+		os.Exit(1)
+	}
+
+	input := strings.Join(flag.Args(), " ")
+	text, err := readInput(input)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -28,6 +33,9 @@ func main() {
 
 	lines := splitLines(text)
 	results := review.Review(lines, *english)
+	if len(results) == 0 {
+		return
+	}
 
 	if *asJSON {
 		encoder := json.NewEncoder(os.Stdout)
@@ -44,18 +52,18 @@ func main() {
 	}
 }
 
-func readText(file string, args []string) (string, error) {
-	if file != "" {
-		data, err := os.ReadFile(file)
-		if err != nil {
-			return "", err
-		}
-		return string(data), nil
+// readInput reads the input as a file when the path exists, otherwise as text.
+func readInput(input string) (string, error) {
+	info, err := os.Stat(input)
+	isExistingFile := err == nil && !info.IsDir()
+	if !isExistingFile {
+		return input, nil
 	}
-	if len(args) == 0 {
-		return "", fmt.Errorf("no text given; pass text as an argument or use -file")
+	data, err := os.ReadFile(input)
+	if err != nil {
+		return "", err
 	}
-	return strings.Join(args, " "), nil
+	return string(data), nil
 }
 
 func splitLines(text string) []string {

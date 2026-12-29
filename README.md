@@ -1,20 +1,41 @@
-# angry-reviewr-cli
+# angrev
 
-## Go CLI
+`angrev` checks academic and scientific text for style problems. You give it
+text or a file, and it prints each rule that hits.
 
-The `angrev` command is a Go port of the Python rules in `python/source/rules.py`.
-It prints every rule that hits in the given text.
+## Build
 
 ```sh
 go build -o angrev .
-./angrev "Despite the fact that the data is very clear, it is novel ."
-./angrev -file paper.tex
-./angrev -english british "The color of vapor."
-./angrev -json "It is very clear."
 ```
+
+## Use
+
+```sh
+./angrev "Despite the fact that the data is very clear, it is novel ."
+./angrev paper.tex
+./angrev --english british "The color of vapor."
+./angrev --json "It is very clear."
+```
+
+If the input is the path of an existing file, `angrev` reads the text from that
+file. If the input is not a file, `angrev` uses the input as text.
+
+If no rule hits, `angrev` prints nothing.
 
 Flags:
 
-- `-file path` reads the text from a file instead of the command line.
-- `-english american|british` selects the spelling standard (default `american`).
-- `-json` prints the results as a JSON array.
+- `--english american|british` selects the spelling standard. The default is
+  `american`.
+- `--json` prints the results as a JSON array.
+
+## Development
+
+```sh
+mise run test
+mise run build
+mise run install
+```
+
+The rules are in `internal/review/rules_data.go`, and the checks are in
+`internal/review/review.go`.
