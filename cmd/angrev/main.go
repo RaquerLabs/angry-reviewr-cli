@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"angrev/internal/review"
+	"github.com/RaquerLabs/angry-reviewr-cli/internal/review"
 )
 
 func main() {

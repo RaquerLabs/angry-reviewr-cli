@@ -4,19 +4,19 @@
 You give it text or a file,
 and it prints each rule that hits.
 
-## Build
+## Install
 
 ```sh
-go build -o angrev .
+go install github.com/RaquerLabs/angry-reviewr-cli/cmd/angrev@latest
 ```
 
 ## Use
 
 ```sh
-./angrev "Despite the fact that the data is very clear, it is novel ."
-./angrev paper.tex
-./angrev --english british "The color of vapor."
-./angrev --json "It is very clear."
+angrev "Despite the fact that the data is very clear, it is novel ."
+angrev paper.tex
+angrev --english british "The color of vapor."
+angrev --json "It is very clear."
 ```
 
 If the input is the path of an existing file,

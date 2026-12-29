@@ -9,8 +9,8 @@ run = "go test ./..."
 
 [tasks.build]
 description = "Build the angrev binary"
-run = "go build -o angrev ."
+run = "go build -o angrev ./cmd/angrev"
 
 [tasks.install]
 description = "Install angrev into the Go bin directory"
-run = "go install ."
+run = "go install ./cmd/angrev"
