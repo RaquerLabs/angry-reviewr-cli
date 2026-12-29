@@ -1,0 +1,15 @@
+[tools]
+go = "latest"
+"npm:@commitlint-cli" = "latest"
+
+[tasks.test]
+description = "Run the Go tests"
+run = "go test ./..."
+
+[tasks.build]
+description = "Build the angrev binary"
+run = "go build -o angrev ."
+
+[tasks.install]
+description = "Install angrev into the Go bin directory"
+run = "go install ."
