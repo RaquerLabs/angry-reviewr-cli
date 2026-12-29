@@ -39,3 +39,9 @@ mise run test
 mise run build
 mise run install
 ```
+
+## Acknowledgments
+
+The rules in `angrev` come from
+[Angry Reviewer](https://github.com/anufrievroman/angry-reviewer)
+by Roman Anufriev.
