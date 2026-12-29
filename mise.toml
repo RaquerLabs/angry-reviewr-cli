@@ -1,6 +1,7 @@
 [tools]
 go = "latest"
 "npm:@commitlint-cli" = "latest"
+yamllint = "latest"
 
 [tasks.test]
 description = "Run the Go tests"
