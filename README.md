@@ -1,7 +1,8 @@
 # angrev
 
-`angrev` checks academic and scientific text for style problems. You give it
-text or a file, and it prints each rule that hits.
+`angrev` checks academic and scientific text for style problems.
+You give it text or a file,
+and it prints each rule that hits.
 
 ## Build
 
@@ -18,15 +19,17 @@ go build -o angrev .
 ./angrev --json "It is very clear."
 ```
 
-If the input is the path of an existing file, `angrev` reads the text from that
-file. If the input is not a file, `angrev` uses the input as text.
+If the input is the path of an existing file,
+`angrev` reads the text from that file.
+If the input is not a file,
+`angrev` uses the input as text.
 
 If no rule hits, `angrev` prints nothing.
 
 Flags:
 
-- `--english american|british` selects the spelling standard. The default is
-  `american`.
+- `--english american|british` selects the spelling standard.
+  The default is `american`.
 - `--json` prints the results as a JSON array.
 
 ## Development
@@ -36,6 +39,3 @@ mise run test
 mise run build
 mise run install
 ```
-
-The rules are in `internal/review/rules_data.go`, and the checks are in
-`internal/review/review.go`.
